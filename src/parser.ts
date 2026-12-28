@@ -23,14 +23,14 @@ import "./features/symbol_expression.ts";
 export const start = globalStatements;
 
 /**
- * Parse a sequence of tokens into an AST based the grammar of the language.
+ * Parse a sequence of tokens into an AST based on the grammar of the language.
  *
- * @param tokenStream A linked list of tokens to parse
+ * @param tokenStream A linked list of tokens to parse, or `undefined` for an empty token stream
  * @returns An abstract syntax tree that has not been semantically analyzed yet
  */
 export function parse(
   environment: ExecutionEnvironment,
-  tokenStream: Token<TokenKind>,
+  tokenStream: Token<TokenKind> | undefined,
 ): AST {
   const parseResult = expectEOF(start.parse(tokenStream));
   if (!parseResult.successful) {
