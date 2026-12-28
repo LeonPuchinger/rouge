@@ -1,5 +1,4 @@
 import { buildLexer, LexerState, Token } from "typescript-parsec";
-import { InternalError } from "./util/error.ts";
 
 export enum TokenKind {
   breakingWhitespace,
@@ -57,13 +56,9 @@ const lexer = buildLexer(statements);
 /**
  * Split an input string into a sequence of Tokens.
  *
- * @param source The input souce code
- * @returns A linked list of Tokens
+ * @param source The input source code
+ * @returns A linked list of Tokens, or `undefined` if no tokens were emitted
  */
-export function tokenize(source: string): Token<TokenKind> {
-  const tokenStream = lexer.parse(source);
-  if (tokenStream === undefined) {
-    throw new InternalError("The tokenizer did not emit any tokens");
-  }
-  return tokenStream;
+export function tokenize(source: string): Token<TokenKind> | undefined {
+  return lexer.parse(source);
 }
